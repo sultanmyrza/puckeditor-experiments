@@ -78,10 +78,10 @@ overrides={{
 
 ## Reproducible Branch
 
-The `feat/custom-editor` branch in this repository demonstrates the nested `Group` + `Text` tree in `/puck-custom`, `/puck-default`, and `/puck-legacy`:
+The `demo/merge-block-and-outline` branch in this repository demonstrates the nested `Group` + `Text` tree in `/puck-custom`, `/puck-default`, and `/puck-legacy`:
 
 ```bash
-git checkout feat/custom-editor
+git checkout demo/merge-block-and-outline
 npm install
 npm run dev
 ```

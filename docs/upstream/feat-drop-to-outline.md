@@ -28,12 +28,12 @@ When working with deeply nested, tightly spaced, or empty flex containers on the
 
 ## Reproducible Branch
 
-This repository's `feat/custom-editor` branch provides a minimal reproduction comparing three Puck sidebar configurations using the exact same `Group` + `Text` blocks:
+This repository's `demo/merge-block-and-outline` branch provides a minimal reproduction comparing three Puck sidebar configurations using the exact same `Group` + `Text` blocks:
 
 ### Setup
 
 ```bash
-git checkout feat/custom-editor
+git checkout demo/merge-block-and-outline
 npm install
 npm run dev
 ```

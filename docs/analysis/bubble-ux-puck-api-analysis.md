@@ -27,10 +27,10 @@ const label = config.components[componentType]?.label ?? componentType;
 ```
 While a custom Elements Tree can be built using only public Puck APIs (`usePuck`, `dispatch({ type: "setUi", ui: { itemSelector } })`), doing so replaces `Puck.Outline` completely—forfeiting built-in tree drag-to-reorder, virtualization, hover sync, and future upstream fixes.
 
-See [github/feat-outline-item-customization.md](../github/feat-outline-item-customization.md) for the upstream feature request.
+See [docs/upstream/feat-outline-item-customization.md](../upstream/feat-outline-item-customization.md) for the upstream feature request.
 
 ### 2. Dragging Blocks Directly into Outline
-See [github/feat-drop-to-outline.md](../github/feat-drop-to-outline.md) for the upstream feature request and `feat/custom-editor` reproduction steps.
+See [docs/upstream/feat-drop-to-outline.md](../upstream/feat-drop-to-outline.md) for the upstream feature request and `demo/merge-block-and-outline` reproduction steps.
 
 ## Principles for This Project
 - Prefer official Puck APIs (`config.categories`, `overrides.drawerItem`, `overrides.fields`, `overrides.actionBar`, `FieldGroup`, `FieldTab`, `Plugin`) over replacing core Puck subcomponents.
