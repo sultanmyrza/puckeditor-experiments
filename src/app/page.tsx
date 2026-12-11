@@ -1,68 +1,67 @@
-import Image from "next/image";
+import Link from "next/link";
+import { TopNav } from "@/components/TopNav";
 import styles from "./page.module.css";
 
-export default function Home() {
+const VARIANTS = [
+  {
+    href: "/puck-default",
+    badge: "Default",
+    title: "Puck Default",
+    description:
+      "Standard Puck v0.24 editor with the modern Plugin Rail separating Blocks and Outline tabs.",
+  },
+  {
+    href: "/puck-legacy",
+    badge: "Plugin",
+    title: "Puck Legacy Sidebar",
+    description:
+      "Uses legacySideBarPlugin() to hide the Plugin Rail and restore the classic stacked Components + Outline sidebar.",
+  },
+  {
+    href: "/puck-custom",
+    badge: "Custom",
+    title: "Puck Custom",
+    description:
+      "Single 'Design' sidebar tab using FieldsOutlinePlugin, stacking Puck.Outline on top and Puck.Components below.",
+  },
+  {
+    href: "/preview",
+    badge: "Render",
+    title: "Live Preview",
+    description:
+      "Renders the shared saved layout using Puck's <Render /> component without editor chrome.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.wrapper}>
+      <TopNav />
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Bubble-like Flex Layout Experiment</p>
+          <h1 className={styles.title}>Puck Editor UX Lab</h1>
+          <p className={styles.subtitle}>
+            Compare three Puck sidebar configurations using the exact same{" "}
+            <code>Group</code> (flex row/column, align, justify, gap) and{" "}
+            <code>Text</code> blocks. All routes share one{" "}
+            <code>localStorage</code> document so edits carry over as you
+            switch.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </header>
+
+        <section className={styles.grid} aria-label="Editor variants">
+          {VARIANTS.map((variant) => (
+            <Link key={variant.href} href={variant.href} className={styles.card}>
+              <div className={styles.cardTop}>
+                <span className={styles.badge}>{variant.badge}</span>
+                <span className={styles.path}>{variant.href}</span>
+              </div>
+              <h2 className={styles.cardTitle}>{variant.title}</h2>
+              <p className={styles.cardDescription}>{variant.description}</p>
+            </Link>
+          ))}
+        </section>
       </main>
     </div>
   );
