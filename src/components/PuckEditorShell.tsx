@@ -43,6 +43,7 @@ const VARIANT_META: Record<
     plugins?: Plugin[];
     overrides?: Partial<Overrides<Config<PuckComponentProps>>>;
     ui?: Partial<UiState>;
+    experimentalFullScreenCanvas?: boolean;
   }
 > = {
   default: {
@@ -67,6 +68,7 @@ const VARIANT_META: Record<
         current: "blocks",
       },
     },
+    experimentalFullScreenCanvas: true,
   },
 };
 
@@ -129,6 +131,7 @@ export function PuckEditorShell({ variant }: PuckEditorShellProps) {
           headerTitle={meta.headerTitle}
           headerPath={meta.headerPath}
           height="calc(100vh - 44px)"
+          _experimentalFullScreenCanvas={meta.experimentalFullScreenCanvas}
           onChange={handleChange}
           onPublish={handlePublish}
         />

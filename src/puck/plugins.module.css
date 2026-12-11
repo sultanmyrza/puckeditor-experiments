@@ -14,6 +14,13 @@
   overflow: hidden;
 }
 
+/* Keep Puck's Collapse All button visible in a disabled state when nothing is expanded */
+.outlinePane :global([class*="CollapseAll_"]:not([class*="CollapseAll--visible"])) {
+  visibility: visible;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 .divider {
   position: relative;
   height: 9px;
