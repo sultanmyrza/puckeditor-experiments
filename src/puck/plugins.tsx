@@ -1,14 +1,38 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Puck, legacySideBarPlugin, type Plugin } from "@puckeditor/core";
-import { Pencil } from "lucide-react";
+import {
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
+import {
+  Puck,
+  createUsePuck,
+  legacySideBarPlugin,
+  type Overrides,
+  type Plugin,
+  type UiState,
+} from "@puckeditor/core";
+import {
+  Box,
+  Database,
+  Pencil,
+  Search,
+  SquareDashed,
+  Type,
+  X,
+} from "lucide-react";
+import type { customPuckConfig } from "./config";
 import styles from "./plugins.module.css";
 
 const SPLIT_STORAGE_KEY = "puck-custom-split-ratio:v1";
 const DEFAULT_RATIO = 0.45;
 const MIN_RATIO = 0.15;
 const MAX_RATIO = 0.85;
+
+const useCustomPuck = createUsePuck<typeof customPuckConfig>();
 
 function clampRatio(value: number): number {
   return Math.min(MAX_RATIO, Math.max(MIN_RATIO, value));
@@ -42,10 +66,90 @@ function saveRatio(ratio: number): void {
   }
 }
 
+function getBlockIcon(name: string) {
+  switch (name) {
+    case "Text":
+      return <Type size={15} className={styles.compactDrawerIcon} />;
+    case "Group":
+      return <SquareDashed size={15} className={styles.compactDrawerIcon} />;
+    default:
+      return <Box size={15} className={styles.compactDrawerIcon} />;
+  }
+}
+
+function CompactDrawerItem({ name }: { name: string }) {
+  const label = useCustomPuck(
+    (s) =>
+      s.config.components[name as keyof typeof s.config.components]?.label ??
+      name,
+  );
+
+  return (
+    <div className={styles.compactDrawerItem}>
+      {getBlockIcon(name)}
+      <span className={styles.compactDrawerLabel}>{label}</span>
+    </div>
+  );
+}
+
+export const customEditorOverrides: Partial<Overrides<typeof customPuckConfig>> =
+  {
+    drawerItem: ({ name }) => <CompactDrawerItem name={name} />,
+  };
+
 function ResizableDesignPanel() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [outlineRatio, setOutlineRatio] = useState<number>(loadSavedRatio);
   const [isDragging, setIsDragging] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [hasMatches, setHasMatches] = useState(true);
+
+  const config = useCustomPuck((s) => s.config);
+  const dispatch = useCustomPuck((s) => s.dispatch);
+
+  const applySearchFilter = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    const trimmed = nextQuery.trim().toLowerCase();
+    const categories = config.categories ?? {};
+    const nextComponentList: UiState["componentList"] = {};
+    let totalMatched = 0;
+
+    for (const [categoryKey, category] of Object.entries(categories)) {
+      const allComponents = (category.components ?? []) as string[];
+      const filtered = trimmed
+        ? allComponents.filter((compName) => {
+            const label =
+              config.components[compName as keyof typeof config.components]
+                ?.label ?? compName;
+            return (
+              compName.toLowerCase().includes(trimmed) ||
+              label.toLowerCase().includes(trimmed)
+            );
+          })
+        : allComponents;
+
+      totalMatched += filtered.length;
+      nextComponentList[categoryKey] = {
+        title: category.title,
+        components: filtered,
+        visible: filtered.length > 0,
+        expanded: trimmed ? true : category.defaultExpanded ?? true,
+      };
+    }
+
+    // Prevent filtered-out components from falling back into the "Other" category
+    nextComponentList.other = { visible: false };
+
+    setHasMatches(totalMatched > 0 || trimmed.length === 0);
+    dispatch({
+      type: "setUi",
+      ui: { componentList: nextComponentList },
+    });
+  };
+
+  const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    applySearchFilter(event.target.value);
+  };
 
   const updateFromClientY = (clientY: number) => {
     const container = containerRef.current;
@@ -124,7 +228,36 @@ function ResizableDesignPanel() {
       />
 
       <div className={styles.blocksPane}>
-        <Puck.Components />
+        <div className={styles.searchBar}>
+          <Search size={14} className={styles.searchIcon} />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={handleSearchChange}
+            placeholder="Search blocks"
+            aria-label="Search blocks"
+            className={styles.searchInput}
+          />
+          {searchQuery ? (
+            <button
+              type="button"
+              onClick={() => applySearchFilter("")}
+              aria-label="Clear search"
+              className={styles.clearButton}
+            >
+              <X size={13} />
+            </button>
+          ) : null}
+        </div>
+        <div className={styles.blocksScroll}>
+          {hasMatches ? (
+            <Puck.Components />
+          ) : (
+            <div className={styles.emptySearch}>
+              No blocks matching &ldquo;{searchQuery}&rdquo;
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -135,6 +268,23 @@ export const FieldsOutlinePlugin: Plugin = {
   icon: <Pencil />,
   label: "Design",
   render: () => <ResizableDesignPanel />,
+};
+
+export const DataPlugin: Plugin = {
+  name: "data",
+  icon: <Database />,
+  label: "Data",
+  render: () => (
+    <div className={styles.placeholderPanel}>
+      <div className={styles.placeholderHeader}>
+        <Database size={16} />
+        <span>Data</span>
+      </div>
+      <p className={styles.placeholderText}>
+        Data management, data types, and collections will live here.
+      </p>
+    </div>
+  ),
 };
 
 // Hide the redundant built-in outline tab on desktop so /puck-custom has a single combined tab

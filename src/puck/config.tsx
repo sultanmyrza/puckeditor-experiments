@@ -145,3 +145,20 @@ export const puckConfig: Config<PuckComponentProps> = {
     },
   },
 };
+
+export const customPuckConfig: Config<PuckComponentProps> = {
+  ...puckConfig,
+  categories: {
+    visual: {
+      title: "Visual Elements",
+      components: ["Text"],
+      defaultExpanded: true,
+    },
+    containers: {
+      title: "Containers",
+      components: ["Group"],
+      defaultExpanded: true,
+    },
+  },
+};
+

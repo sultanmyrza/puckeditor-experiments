@@ -4,8 +4,19 @@ import "@puckeditor/core/puck.css";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Puck, type Data, type Plugin, type UiState } from "@puckeditor/core";
-import { puckConfig, type PuckComponentProps } from "@/puck/config";
+import {
+  Puck,
+  type Config,
+  type Data,
+  type Overrides,
+  type Plugin,
+  type UiState,
+} from "@puckeditor/core";
+import {
+  customPuckConfig,
+  puckConfig,
+  type PuckComponentProps,
+} from "@/puck/config";
 import {
   initialData,
   loadPuckData,
@@ -13,7 +24,9 @@ import {
   savePuckData,
 } from "@/puck/initial-data";
 import {
+  DataPlugin,
   FieldsOutlinePlugin,
+  customEditorOverrides,
   hideOutlinePlugin,
   legacySideBar,
 } from "@/puck/plugins";
@@ -26,23 +39,29 @@ const VARIANT_META: Record<
   {
     headerTitle: string;
     headerPath: string;
+    config: Config<PuckComponentProps>;
     plugins?: Plugin[];
+    overrides?: Partial<Overrides<Config<PuckComponentProps>>>;
     ui?: Partial<UiState>;
   }
 > = {
   default: {
     headerTitle: "Puck Default",
     headerPath: "/puck-default",
+    config: puckConfig,
   },
   legacy: {
     headerTitle: "Puck Legacy Sidebar",
     headerPath: "/puck-legacy",
+    config: puckConfig,
     plugins: [legacySideBar],
   },
   custom: {
-    headerTitle: "Puck Custom (FieldsOutlinePlugin)",
+    headerTitle: "Puck Custom (Design)",
     headerPath: "/puck-custom",
-    plugins: [FieldsOutlinePlugin, hideOutlinePlugin],
+    config: customPuckConfig,
+    plugins: [FieldsOutlinePlugin, DataPlugin, hideOutlinePlugin],
+    overrides: customEditorOverrides,
     ui: {
       plugin: {
         current: "blocks",
@@ -102,9 +121,10 @@ export function PuckEditorShell({ variant }: PuckEditorShellProps) {
       {isClient ? (
         <Puck
           key={`${variant}-${sessionKey}`}
-          config={puckConfig}
+          config={meta.config}
           data={editorData}
           plugins={meta.plugins}
+          overrides={meta.overrides}
           ui={meta.ui}
           headerTitle={meta.headerTitle}
           headerPath={meta.headerPath}
