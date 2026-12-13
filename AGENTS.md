@@ -1,3 +1,39 @@
+# Puck Customization Lab
+
+A Next.js playground for exploring how far we can customize [`@puckeditor/core`](https://puckeditor.com) (MIT) **without diverging from Puck core**.
+
+## Core Philosophy
+
+- **Stay on official APIs:** Build customizations strictly through Puck's public extension points — no forks, patches, or internal hacks.
+- **Upgrade-safe by default:** Avoid replacing core editor primitives (e.g., keeping built-in outline drag-and-drop instead of reimplementing the tree) so we continue receiving upstream features, bug fixes, and performance/accessibility improvements without breaking our customizations.
+- **Upstream-first on limits:** When a desired UX hits a limitation in core, document the finding and open an upstream feature request, bug report, or discussion with a clean reproduction rather than diverging.
+
+## Branch Strategy
+
+- `main` — Clean baseline and shared repository conventions.
+- `demo/<name>` — Everything else: customization experiments, prototypes, and minimal reproductions for upstream issues, feature requests, or discussions.
+
+Shared conventions change on `main` first, then get merged into the `demo/*` branches.
+
+## README Convention
+
+- On `main`, `README.md` stays concise: what the repo is and how to run it. Conventions belong in this file.
+- On a `demo/*` branch, `README.md` describes that demo, so a checkout explains itself: a short abstract, a few screenshots, what to try, and how to run it. Update it when the demo's behavior changes.
+- Store the screenshots in `docs/screenshots/` on the demo branch.
+- When merging `main` into a demo branch, keep the demo branch's `README.md` if it conflicts.
+
+## Documentation Structure
+
+Research notes, experiment ideas, and upstream drafts live under `docs/`:
+
+```text
+docs/
+├── analysis/        # API deep-dives, UX comparisons, and findings
+├── experiments/     # Future customization ideas and plans
+├── screenshots/     # Images used by a demo branch's README
+└── upstream/        # Drafts for puckeditor/puck (feature requests, bug reports, discussions)
+```
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
