@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import type { customPuckConfig } from "./config";
+import { RightPanelFields } from "./right-panel";
 import styles from "./plugins.module.css";
 
 const SPLIT_STORAGE_KEY = "puck-custom-split-ratio:v1";
@@ -94,6 +95,7 @@ function CompactDrawerItem({ name }: { name: string }) {
 export const customEditorOverrides: Partial<Overrides<typeof customPuckConfig>> =
   {
     drawerItem: ({ name }) => <CompactDrawerItem name={name} />,
+    fields: (props) => <RightPanelFields {...props} />,
   };
 
 function ResizableDesignPanel() {
