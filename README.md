@@ -1,27 +1,28 @@
-# Demo: Bubble-style Design tab
+# Demo: Right-panel Inspector & Interactions tabs
 
-How close can Puck's left panel get to Bubble's using only official APIs? This demo builds on `demo/merge-block-and-outline` and refines the combined **Design** tab on `/puck-custom`.
+How far can Puck's right sidebar be customized using only official APIs? This demo builds on `demo/custom-design-tab` and adds top-level **Inspector** and **Interactions** tabs to the right panel on `/puck-custom` via `overrides.fields` and Puck's built-in `FieldTab`.
 
-![Design tab with a nested outline, compact blocks, and a selected Text block](docs/screenshots/design-tab.png)
+![Right sidebar with Inspector tab active showing Group fields](docs/screenshots/right-panel-inspector.png)
 
 ## What to try on `/puck-custom`
 
-- **Compact blocks:** icon rows grouped under Visual Elements and Containers, still draggable onto the canvas.
-- **Block search:** type in "Search blocks" to filter the list.
-- **Resizable split:** drag the divider between Outline and the blocks, or double-click it to reset.
-- **Full-screen canvas:** uses Puck's `_experimentalFullScreenCanvas`.
-- **Data tab:** a placeholder only.
+- **Inspector & Interactions tabs:** select any `Group`, `Text`, or the root page and switch between **Inspector** and **Interactions** in the right sidebar (also supports keyboard navigation via `ArrowLeft` / `ArrowRight` / `Home` / `End`).
+- **Per-element Interactions prototype:** switch to **Interactions** and click **+ Add** to attach mock trigger/action rules (`On Click`, `On Hover`, `On Mount` → `Navigate to URL`, `Show Toast`, `Toggle Visibility`) scoped to the selected element.
+- **Native field tab state:** active tab selection is backed by Puck's `ui.fieldTab` store state.
 
-![Searching for "gro" leaves only the Group block](docs/screenshots/block-search.png)
+![Right sidebar with Interactions tab active showing the empty state](docs/screenshots/right-panel-interactions.png)
 
 `/puck-default` is still there for comparison.
 
 ## What it found
 
-The panel itself needs only `config.categories`, `overrides.drawerItem`, and a plugin. Outline rows are the limit: their labels can't be customized per item, so every text block reads "Text".
+`overrides.fields` + `FieldTab` gives you native tab styling, ARIA/keyboard navigation, and `ui.fieldTab` state with zero custom primitives, but hits three limits in `@puckeditor/core@0.24.2`:
 
-- [Bubble UX vs. Puck API analysis](docs/analysis/bubble-ux-puck-api-analysis.md)
-- [Feature request: customizable outline items](docs/upstream/feat-outline-item-customization.md)
+- There is no right-sidebar override or right-side plugin slot (`<Sidebar position="right">` is hardcoded to `FieldSideBar`).
+- The `SidebarSection` breadcrumb header sits *above* `overrides.fields`, so it can't be customized or scoped to a single tab.
+- A single flat `<FieldTabs>` context wraps both `overrides.fields` and `Component.renderFields`, so `FieldTab` can't be nested for component-level sub-tabs inside `Inspector`.
+
+- [Discussion / Feature request: customizing the right sidebar](docs/upstream/feat-right-sidebar-customization.md)
 
 ## Run it
 
