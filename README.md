@@ -14,7 +14,7 @@ How close can Puck's left panel get to Bubble's using only official APIs? This d
 
 ![Searching for "gro" leaves only the Group block](docs/screenshots/block-search.png)
 
-`/puck-default` and `/puck-legacy` are still there for comparison.
+`/puck-default` is still there for comparison.
 
 ## What it found
 

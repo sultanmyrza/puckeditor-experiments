@@ -28,11 +28,10 @@ import {
   FieldsOutlinePlugin,
   customEditorOverrides,
   hideOutlinePlugin,
-  legacySideBar,
 } from "@/puck/plugins";
 import { TopNav } from "./TopNav";
 
-export type EditorVariant = "default" | "legacy" | "custom";
+export type EditorVariant = "default" | "custom";
 
 const VARIANT_META: Record<
   EditorVariant,
@@ -50,12 +49,6 @@ const VARIANT_META: Record<
     headerTitle: "Puck Default",
     headerPath: "/puck-default",
     config: puckConfig,
-  },
-  legacy: {
-    headerTitle: "Puck Legacy Sidebar",
-    headerPath: "/puck-legacy",
-    config: puckConfig,
-    plugins: [legacySideBar],
   },
   custom: {
     headerTitle: "Puck Custom (Design)",

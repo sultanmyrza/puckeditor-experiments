@@ -7,7 +7,6 @@ import styles from "./TopNav.module.css";
 
 const NAV_ITEMS = [
   { href: "/puck-default", label: "Default" },
-  { href: "/puck-legacy", label: "Legacy" },
   { href: "/puck-custom", label: "Custom" },
   { href: "/preview", label: "Preview" },
 ];

@@ -10,7 +10,6 @@ import {
 import {
   Puck,
   createUsePuck,
-  legacySideBarPlugin,
   type Overrides,
   type Plugin,
   type UiState,
@@ -293,5 +292,3 @@ export const hideOutlinePlugin = {
   render: () => <></>,
   mobileOnly: true,
 } as Plugin;
-
-export const legacySideBar = legacySideBarPlugin();

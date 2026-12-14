@@ -11,13 +11,6 @@ const VARIANTS = [
       "Standard Puck v0.24 editor with the modern Plugin Rail separating Blocks and Outline tabs.",
   },
   {
-    href: "/puck-legacy",
-    badge: "Plugin",
-    title: "Puck Legacy Sidebar",
-    description:
-      "Uses legacySideBarPlugin() to hide the Plugin Rail and restore the classic stacked Components + Outline sidebar.",
-  },
-  {
     href: "/puck-custom",
     badge: "Custom",
     title: "Puck Custom",
@@ -42,7 +35,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>Bubble-like Flex Layout Experiment</p>
           <h1 className={styles.title}>Puck Editor UX Lab</h1>
           <p className={styles.subtitle}>
-            Compare three Puck sidebar configurations using the exact same{" "}
+            Compare Puck sidebar configurations using the exact same{" "}
             <code>Group</code> (flex row/column, align, justify, gap) and{" "}
             <code>Text</code> blocks. All routes share one{" "}
             <code>localStorage</code> document so edits carry over as you
